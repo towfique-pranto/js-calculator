@@ -4,9 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: black;
+      }
+      button {
+        font-family: Arial, sans-serif;
+        font-size: 26px;
+        width: 60px;
+        height: 60px;
+        border: none;
+        border-radius: 60px;
+        background-color: rgb(48, 48, 48);
+        color: white;
+        margin-right: 8px;
+        cursor: pointer;
+      }
+      .operationButton {
+        background-color: rgb(254, 160, 10);
+        color: white;
+      }
+      .clearButton {
+        font-size: 16px;
+      }
+      .displayCalculation {
+        font-size: 45px;
+        color: white;
+        margin: 15px 0px;
+      }
+    </style>
   </head>
   <body>
-    <p class="js-displayCalculation"></p>
+    <p class="displayCalculation js-displayCalculation"></p>
     <button
       onclick="
       updateCalculation('1');
@@ -27,7 +57,8 @@
       3
     </button>
     <button
-      onclick="updateCalculation('+');
+      class="operationButton"
+      onclick="updateCalculation(' + ');
       "
     >
       +
@@ -52,7 +83,8 @@
         6
       </button>
       <button
-        onclick="updateCalculation('-');
+        class="operationButton"
+        onclick="updateCalculation(' - ');
       "
       >
         -
@@ -78,7 +110,8 @@
         9
       </button>
       <button
-        onclick="updateCalculation('*');
+        class="operationButton"
+        onclick="updateCalculation(' * ');
       "
       >
         *
@@ -107,14 +140,16 @@
         =
       </button>
       <button
+        class="operationButton"
         onclick="
-        updateCalculation('/');
+        updateCalculation(' / ');
         "
       >
         /
       </button>
     </p>
     <button
+      class="clearButton"
       onclick="
       calculation = '';
       displayResult('Cleared.');
