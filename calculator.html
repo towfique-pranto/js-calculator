@@ -4,36 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calculator</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        background-color: black;
-      }
-      button {
-        font-family: Arial, sans-serif;
-        font-size: 26px;
-        width: 60px;
-        height: 60px;
-        border: none;
-        border-radius: 60px;
-        background-color: rgb(48, 48, 48);
-        color: white;
-        margin-right: 8px;
-        cursor: pointer;
-      }
-      .operationButton {
-        background-color: rgb(254, 160, 10);
-        color: white;
-      }
-      .clearButton {
-        font-size: 16px;
-      }
-      .displayCalculation {
-        font-size: 45px;
-        color: white;
-        margin: 15px 0px;
-      }
-    </style>
+    <link rel="stylesheet" href="calculator.css" />
   </head>
   <body>
     <p class="displayCalculation js-displayCalculation"></p>
@@ -158,22 +129,6 @@
     >
       Clear
     </button>
-    <script>
-      let calculation = "";
-      calculation = localStorage.getItem("calculation") || "";
-      displayResult(calculation);
-
-      function updateCalculation(value) {
-        calculation += value;
-        displayResult(calculation);
-        // console.log(calculation);
-        localStorage.setItem("calculation", calculation);
-      }
-
-      function displayResult(calculation) {
-        document.querySelector(".js-displayCalculation").innerHTML =
-          calculation;
-      }
-    </script>
+    <script href="calculator.js"></script>
   </body>
 </html>
